@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body{
+            background-image: url(shiven.jpg);
+            background-repeat: no-repeat;
+            height: 100vh;
+            background-size: cover;
+        }
+        .main{
+            width: 400px;
+            margin: auto;
+            border: 2px solid black;
+            padding: 20px;
+            box-shadow: 5px 5px 15px black;
+            font-family: Arial, sans-serif;
+            margin-top:40px;
+        }
+        .form-group{
+            margin-bottom: 15px;
+        }
+        label{
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="password"], select{
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        input[type="submit"]{
+            padding: 10px 15px;
+            background-color: blue;
+            color: white;
+            border: none;
+
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            width: 100%;
+        }
+        input[type="submit"]:hover{
+            transform: scale(1.05);
+            background-color: #9a00cc;
+        }
+        input, select {
+            font-size: 14px;    
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+       <h1><i>Registration Form</i></h1>
+        <form onsubmit="handle(event)">
+            <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" placeholder="Enter your Name">
+            </div>
+
+            <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" placeholder="Enter your Last Name">
+            </div>
+
+            <div class="form-group">
+                <label for="mail">Email</label>
+                <input type="text" id="mail" placeholder="Enter your Mail">
+            </div>
+
+            <div class="form-group">
+                <label for="pass">Password</label>
+                <input type="password" id="pass" placeholder="Enter your Password">
+            </div>
+
+            <div class="form-group">
+                <label for="repass">Re-type Password</label>
+                <input type="password" id="repass" placeholder="Re-type your Password">
+            </div>
+
+            <div class="form-group">
+                <label for="con">Contact</label>
+                <input type="text" id="con" placeholder="Enter your Contact">
+            </div>
+
+            <div class="form-group">
+                <label for="gen">Gender</label>
+                <select id="gen">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>    
+    <script>
+        function handle(event){
+            event.preventDefault();
+            let fname = document.getElementById("fname").value.trim();
+            let lname = document.getElementById("lname").value.trim();
+            let mail = document.getElementById("mail").value.trim();
+            let pass = document.getElementById("pass").value.trim();
+            let repass = document.getElementById("repass").value.trim();
+            let con = document.getElementById("con").value.trim();
+            let gen = document.getElementById("gen").value.trim();
+            if(fname === "" ){
+                alert(" required!");
+                return;
+            }
+            else if(pass !== repass){
+                alert("Passwords do not match!");
+                return;
+            }
+            else if (!mail.includes("@") && !mail.includes(".")) {
+                alert("Please enter a valid email address!");
+                return;
+            }
+            else if(con.length != 10 || isNaN(con)){
+                alert("Contact number must be 10 digits!");
+                return;
+            }
+            else{
+                alert("Form submitted successfully!");
+            }
+            
+            console.log("First Name: " + fname + "\nLast Name: " + lname + "\nMail: " + mail + "\nPassword: " + pass + "\nRe-type Password: " + repass + "\nContact: " + con + "\nGender: " + gen);
+        }
+    </script>
+</body>
+</html>
